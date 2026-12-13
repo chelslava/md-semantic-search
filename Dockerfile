@@ -10,7 +10,7 @@
 
 # ---- build stage ------------------------------------------------------------
 # digest of node:22-alpine (multi-arch manifest list, resolved 2026-11-06)
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS build
 WORKDIR /app
 
 COPY package.json package-lock.json ./
@@ -23,7 +23,7 @@ COPY integrations ./integrations
 RUN npm run build
 
 # ---- runtime stage ----------------------------------------------------------
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e
 WORKDIR /app
 
 ENV NODE_ENV=production \
